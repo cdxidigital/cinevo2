@@ -14,7 +14,7 @@ import {
   type DashboardWidgetId,
 } from "./dashboard";
 
-export type Room = "stage" | "browse" | "movies" | "shows" | "sidebar" | "tools";
+export type Room = "stage" | "browse" | "movies" | "shows" | "sidebar" | "tools" | "list";
 
 export type LibraryView = "grid" | "list" | "hybrid";
 export type LibrarySort = "title" | "year" | "added" | "rating" | "runtime";
@@ -944,7 +944,7 @@ export const useCinevo = create<CinevoState>()(
             visits: Array.isArray(p.house?.visits) ? p.house.visits.filter((day) => typeof day === "string").slice(0, 21) : [],
           },
           room:
-            p.room === "browse" || p.room === "movies" || p.room === "shows" || p.room === "sidebar" || p.room === "tools"
+            p.room === "browse" || p.room === "movies" || p.room === "shows" || p.room === "sidebar" || p.room === "tools" || p.room === "list"
               ? p.room
               : "stage",
           prefs: {

@@ -1,4 +1,4 @@
-import { ChevronLeft, Clock3, Folder, Library, Play, Search, Server, Star, X } from "lucide-react";
+import { ChevronLeft, Clock3, Folder, Info, Library, Play, Plus, Search, Server, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import {
   MOODS,
@@ -108,7 +108,7 @@ function HeroActions({
         {playIcon ? <Play size={16} fill="currentColor" /> : null} {playLabel}
       </button>
       <button type="button" onClick={onMore} className="house-btn house-btn--ghost">
-        {moreLabel}
+        <Info size={16} /> {moreLabel}
       </button>
       {extra}
     </div>
@@ -382,7 +382,7 @@ export function StageRoom() {
         <div className="house-hero__copy">
           <p className="house-hello">{who ? `${hello}, ${who}` : hello}</p>
           {hero ? (
-            <p className="house-kicker">{hero.kind === "series" ? "Series" : "Film"}</p>
+            <p className="house-kicker">{hero.kind === "series" ? "Featured series" : "Featured movie"}</p>
           ) : (
             <BrandKicker>Private by design</BrandKicker>
           )}
@@ -409,6 +409,16 @@ export function StageRoom() {
                 onPlay={() => play(hero.id)}
                 playLabel={heroProgress > 0 && heroProgress < 100 ? "Resume" : "Play"}
                 onMore={() => openTitle(hero.id)}
+                extra={
+                  <button
+                    type="button"
+                    className="house-btn house-btn--ghost house-btn--icon"
+                    aria-label={favorites.includes(hero.id) ? "Remove from My List" : "Add to My List"}
+                    onClick={() => useCinevo.getState().toggleFavorite(hero.id)}
+                  >
+                    <Plus size={18} />
+                  </button>
+                }
               />
             </>
           ) : (
@@ -683,7 +693,7 @@ function narrowShow(show: PlexShow, episodes: Title[]): PlexShow {
   };
 }
 
-export function BrowseRoom({ kind: initialKind = "all" }: { kind?: "all" | "movie" | "series" }) {
+export function BrowseRoom({ kind: initialKind = "all", onlySaved = false }: { kind?: "all" | "movie" | "series"; onlySaved?: boolean }) {
   const [kind, setKind] = useState<"all" | "movie" | "series" | "folders">(initialKind);
   const [genre, setGenre] = useState("All");
   const [folder, setFolder] = useState("");
@@ -703,7 +713,12 @@ export function BrowseRoom({ kind: initialKind = "all" }: { kind?: "all" | "movi
     setDecade("All");
     setShowId(null);
   }, [initialKind]);
-  const library = useLibrary();
+  const libraryAll = useLibrary();
+  const saved = useCinevo((s) => s.favorites);
+  const library = useMemo(
+    () => (onlySaved ? libraryAll.filter((title) => saved.includes(title.id)) : libraryAll),
+    [onlySaved, libraryAll, saved],
+  );
   const scoped = useMemo(() => titlesInFolder(filterCatalog({ genre, query, pool: library }), folder), [genre, query, library, folder]);
   const shelf = useMemo(() => organizeLibrary(scoped), [scoped]);
   const decades = useMemo(() => {
@@ -743,7 +758,7 @@ export function BrowseRoom({ kind: initialKind = "all" }: { kind?: "all" | "movi
   }, [folder, genre, kind, query, decade, unwatched]);
   const show = shows.find((item) => item.id === showId) || null;
   const genres = genresIn(library);
-  const heading = initialKind === "movie" ? "Movies" : initialKind === "series" ? "TV Shows" : "Library";
+  const heading = onlySaved ? "My List" : initialKind === "movie" ? "Movies" : initialKind === "series" ? "TV Shows" : "Library";
   const empty = !movies.length && !shows.length;
   return (
     <div className="house-page library-os">
@@ -995,6 +1010,8 @@ export function RoomSwitch({ room }: { room: Room }) {
   switch (room) {
     case "browse":
       return <BrowseRoom />;
+    case "list":
+      return <BrowseRoom onlySaved />;
     case "movies":
       return <BrowseRoom kind="movie" />;
     case "shows":

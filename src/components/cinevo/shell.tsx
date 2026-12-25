@@ -1,4 +1,4 @@
-import { Bell, Clapperboard, Home, Library, Menu, Play, Plus, Search, Server, Settings2, Share2, Sparkles, Tv, Wrench, X } from "lucide-react";
+import { Bell, Bookmark, Clapperboard, Home, Library, Menu, Plus, Search, Server, Settings2, Share2, Sparkles, Tv, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useCinevo, progressBands, type Room } from "@/lib/cinevo-store";
@@ -15,9 +15,9 @@ import { AuthSlot, UsernameGate } from "./account";
 const NAV: { id: Room; label: string; icon: typeof Home }[] = [
   { id: "stage", label: "Home", icon: Home },
   { id: "movies", label: "Movies", icon: Clapperboard },
-  { id: "shows", label: "TV", icon: Tv },
-  { id: "sidebar", label: "Library", icon: Library },
-  { id: "tools", label: "Tools", icon: Wrench },
+  { id: "shows", label: "TV Shows", icon: Tv },
+  { id: "list", label: "My List", icon: Bookmark },
+  { id: "browse", label: "Library", icon: Library },
 ];
 
 function networkMode(sources: LibSource[], nodeUrl: string, nodeToken: string): "local" | "relay" | "idle" {
@@ -124,6 +124,7 @@ export function Shell({
 }) {
   const room = useCinevo((s) => s.room);
   const setRoom = useCinevo((s) => s.setRoom);
+  const playingId = useCinevo((s) => s.playingId);
   const setSearchOpen = useCinevo((s) => s.setSearchOpen);
   const setSettingsOpen = useCinevo((s) => s.setSettingsOpen);
   const setCoreOpen = useCinevo((s) => s.setCoreOpen);
@@ -133,7 +134,6 @@ export function Shell({
   const unread = useCinevo((s) => s.notices.filter((n) => !n.readAt).length);
   const night = useCinevo((s) => s.prefs.nightMode);
   const zen = useCinevo((s) => s.prefs.zenMode);
-  const playingId = useCinevo((s) => s.playingId);
   const party = useCinevo((s) => s.party);
   const endParty = useCinevo((s) => s.endParty);
   const [drawer, setDrawer] = useState(false);
@@ -179,7 +179,7 @@ export function Shell({
   }, [nodeUrl, nodeToken, setNodeOffline]);
 
   useEffect(() => {
-    if (room === "browse" || NAV.some((item) => item.id === room)) return;
+    if (room === "tools" || room === "sidebar" || NAV.some((item) => item.id === room)) return;
     setRoom("stage");
   }, [room, setRoom]);
 
@@ -300,13 +300,18 @@ export function Shell({
           <button type="button" className="top-nav__core max-md:hidden" onClick={() => setCoreOpen(true, coreTab === "ai" ? "libraries" : undefined)}>
             Core
           </button>
-          <button type="button" aria-label="Search" className="top-nav__icon md:hidden" onClick={() => setSearchOpen(true)}>
+          <button
+            type="button"
+            className="top-nav__icon md:hidden"
+            aria-label="Search"
+            onClick={() => setSearchOpen(true)}
+          >
             <Search size={18} />
           </button>
           <button
             type="button"
             aria-label={unread ? `${unread} unread notices` : "Notices"}
-            className="top-nav__icon relative"
+            className="top-nav__icon top-nav__bell relative max-md:hidden"
             onClick={() => setNoticesOpen(true)}
           >
             <Bell size={18} />
@@ -317,12 +322,12 @@ export function Shell({
           <button
             type="button"
             aria-label="Settings"
-            className="top-nav__icon md:hidden"
+            className="top-nav__icon top-nav__settings md:hidden"
             onClick={() => setSettingsOpen(true)}
           >
             <Settings2 size={18} />
           </button>
-          <span className="md:hidden">
+          <span className="max-md:hidden">
             <NetDot />
           </span>
           <AuthSlot className="max-md:hidden" />
@@ -439,6 +444,17 @@ export function Shell({
               >
                 Remote and cast
               </Link>
+              <button
+                type="button"
+                className="flex h-11 w-full items-center gap-2 rounded-md px-3 font-ui text-sm font-medium text-cine-muted"
+                onClick={() => {
+                  setSettingsOpen(true);
+                  setDrawer(false);
+                }}
+              >
+                <Settings2 size={18} />
+                Settings
+              </button>
             </nav>
             <div className="mt-6">
               <AuthSlot />
@@ -466,6 +482,23 @@ export function Shell({
       <ArtworkSync />
       <AccountLibraries />
       {overlays}
+      <nav className={cn("house-tabs", playingId && "is-quiet")} aria-label="House">
+        {NAV.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => go(item.id)}
+              className={cn(room === item.id && "is-on")}
+              aria-current={room === item.id ? "page" : undefined}
+            >
+              <Icon size={18} />
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
       <UsernameGate />
     </div>
   );

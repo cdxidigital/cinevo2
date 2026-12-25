@@ -93,18 +93,11 @@ export const PosterCard = memo(function PosterCard({
         >
           <Play size={16} fill="currentColor" />
         </button>
-        {wide ? (
-          <span className="poster-caption">
-            <b>{title.title}</b>
-            <small>
-              {title.runtime}
-              {progress != null && progress > 0 ? ` · ${Math.round(progress)}%` : ""}
-            </small>
-          </span>
+        {wide && progress != null && progress > 0 && progress < 100 ? (
+          <span className="poster-remaining">{Math.max(1, Math.round(100 - progress))}% left</span>
         ) : null}
       </div>
-      {wide ? null : (
-        <div className="poster-meta">
+      <div className="poster-meta">
           <button type="button" onClick={() => openTitle(title.id)} className="min-w-0 text-left">
             <h3>{title.title}</h3>
             <p>
@@ -129,7 +122,6 @@ export const PosterCard = memo(function PosterCard({
             {fav ? <Check size={16} /> : <ListPlus size={16} />}
           </button>
         </div>
-      )}
     </article>
   );
 });

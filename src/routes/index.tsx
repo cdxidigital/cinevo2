@@ -71,6 +71,9 @@ function Home() {
   return (
     <div className="public-home">
       <header className="public-nav">
+        <Link to="/" aria-label="CINEVO" className="public-nav__mark">
+          <Mark />
+        </Link>
         <nav aria-label="Homepage">
           <Link to="/app" search={{ room: "library" }}>
             Your library

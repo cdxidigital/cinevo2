@@ -200,7 +200,7 @@ export function LandingAuth() {
   if (isPending || !user) {
     return (
       <div className="flex items-center gap-2">
-        <Link to="/login" search={{ mode: "in" }} className="public-nav__signin max-md:hidden">
+        <Link to="/login" search={{ mode: "in" }} className="public-nav__signin">
           Sign in
         </Link>
         <Link to="/login" search={{ mode: "up" }} className="public-nav__enter">
