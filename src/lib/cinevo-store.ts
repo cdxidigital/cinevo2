@@ -219,7 +219,7 @@ const DEFAULT_PREFS: Preferences = {
   zenMode: false,
   focusMode: false,
   audioHints: true,
-  theme: "harbor",
+  theme: "rose",
   dashboardWidgets: [...DEFAULT_DASHBOARD_WIDGETS],
   introSkip: 0,
   subtitleOffset: 0,

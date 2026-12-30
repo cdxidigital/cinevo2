@@ -304,14 +304,14 @@ export function sourceForTitle(title: { source?: string; sourceLabel?: string },
 }
 
 export const THEMES = [
-  { id: "ink", label: "Ink", feel: "Clear black glass", accent: "#f4f7fb" },
-  { id: "harbor", label: "Harbor", feel: "Night glass, cyan edge", accent: "#7ad7ff" },
-  { id: "lilac", label: "Lilac", feel: "Violet glass", accent: "#e4d6ff" },
-  { id: "ember", label: "Ember", feel: "Warm lamp glass", accent: "#ffd0b4" },
-  { id: "grove", label: "Grove", feel: "Quiet green glass", accent: "#b7f3d4" },
-  { id: "rose", label: "Rose", feel: "Dusk rose glass", accent: "#ffc1cf" },
-  { id: "gilt", label: "Gilt", feel: "Champagne on charcoal", accent: "#f0d7a4" },
-  { id: "day", label: "Day", feel: "Frosted paper", accent: "#0c5f72" },
+  { id: "rose", label: "Première", feel: "Magenta premiere glass", accent: "#ea46a2" },
+  { id: "harbor", label: "Cyan", feel: "Night glass, cyan edge", accent: "#4cb8f1" },
+  { id: "lilac", label: "Violet", feel: "Faceted violet glass", accent: "#c77dff" },
+  { id: "ember", label: "Ember", feel: "Amber lamp glass", accent: "#fca317" },
+  { id: "grove", label: "Plum", feel: "Deep violet glass", accent: "#9d5cff" },
+  { id: "gilt", label: "Gilt", feel: "Champagne amber on black", accent: "#ffc46b" },
+  { id: "ink", label: "Ink", feel: "Black-and-white glass", accent: "#f4f7fb" },
+  { id: "day", label: "Day", feel: "Frosted paper, magenta ink", accent: "#b5179e" },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

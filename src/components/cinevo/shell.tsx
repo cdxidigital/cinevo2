@@ -278,31 +278,15 @@ export function Shell({
         <div className="top-nav__tools">
           <button
             type="button"
-            className="top-nav__icon md:hidden"
+            className="top-nav__icon"
             aria-label="Open menu"
             onClick={() => setDrawer(true)}
           >
             <Menu size={18} />
           </button>
-          <LibrarySwitch />
-          <button type="button" className="house-search" onClick={() => setSearchOpen(true)}>
-            <Search size={16} />
-            <span>Search this library</span>
-          </button>
-          {party ? (
-            <button type="button" className="party-chip" onClick={endParty} title="Ends the note on this screen. Playback is not synced to another device.">
-              With {party.with || "someone"} · End
-            </button>
-          ) : null}
-          <Link to="/remote" className="top-nav__core max-md:hidden">
-            Remote
-          </Link>
-          <button type="button" className="top-nav__core max-md:hidden" onClick={() => setCoreOpen(true, coreTab === "ai" ? "libraries" : undefined)}>
-            Core
-          </button>
           <button
             type="button"
-            className="top-nav__icon md:hidden"
+            className="top-nav__icon"
             aria-label="Search"
             onClick={() => setSearchOpen(true)}
           >
@@ -311,7 +295,7 @@ export function Shell({
           <button
             type="button"
             aria-label={unread ? `${unread} unread notices` : "Notices"}
-            className="top-nav__icon top-nav__bell relative max-md:hidden"
+            className="top-nav__icon relative"
             onClick={() => setNoticesOpen(true)}
           >
             <Bell size={18} />
@@ -319,23 +303,12 @@ export function Shell({
               <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-cine-magenta" aria-hidden="true" />
             ) : null}
           </button>
-          <button
-            type="button"
-            aria-label="Settings"
-            className="top-nav__icon top-nav__settings md:hidden"
-            onClick={() => setSettingsOpen(true)}
-          >
-            <Settings2 size={18} />
-          </button>
-          <span className="max-md:hidden">
-            <NetDot />
-          </span>
-          <AuthSlot className="max-md:hidden" />
+          <AuthSlot />
         </div>
       </header>
 
       {drawer ? (
-        <div className="drawer-scrim md:hidden" onMouseDown={() => setDrawer(false)}>
+        <div className="drawer-scrim" onMouseDown={() => setDrawer(false)}>
           <aside className="drawer-panel" onMouseDown={(e) => e.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
               <Logo size="md" tagline={false} />

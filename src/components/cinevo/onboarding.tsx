@@ -33,12 +33,12 @@ export function Onboarding() {
   const card = STEPS[step];
   const last = step === STEPS.length - 1;
   return (
-    <div className="house-page house-page--flow">
-      <section className="max-w-lg" aria-label="Welcome to CINEVO">
+    <div className="house-welcome">
+      <section className="house-welcome__card" aria-label="Welcome to CINEVO">
         <p className="house-kicker">{card.kicker}</p>
-        <h2 className="mt-2 font-ui text-3xl font-semibold tracking-tight">{card.title}</h2>
-        <p className="mt-3 text-cine-muted">{card.body}</p>
-        <p className="mt-5 font-ui text-xs tracking-[0.14em] text-cine-faint">
+        <h2>{card.title}</h2>
+        <p>{card.body}</p>
+        <p className="house-welcome__step">
           {step + 1} of {STEPS.length}
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
